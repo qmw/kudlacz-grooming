@@ -1,0 +1,577 @@
+---
+import Layout from "../layouts/Layout.astro";
+
+const nav = [
+  { href: "#uslugi", label: "Usługi" },
+  { href: "#cennik", label: "Cennik" },
+  { href: "#wizyta", label: "Wizyta" },
+  { href: "#metamorfozy", label: "Metamorfozy" },
+  { href: "#opinie", label: "Mówią psy" },
+  { href: "#kontakt", label: "Kontakt" },
+];
+
+const uslugi = [
+  {
+    nazwa: "Strzyżenie rasowe wg wzorca",
+    opis: "Nożyczki + maszynka, zgodnie ze wzorcem rasy albo z Twoim pomysłem. Pudle, sznaucery, shih tzu, yorki — znamy te fryzury na pamięć.",
+    cena: "od 120 zł",
+    ikona: "✂️",
+    bg: "bg-turq",
+    rot: "-rotate-1",
+  },
+  {
+    nazwa: "Trymowanie",
+    opis: "Ręczne wyrywanie martwego włosa u ras szorstkowłosych. Sznaucer po trymie to inny pies — twardszy, lśniący, dumny.",
+    cena: "od 140 zł",
+    ikona: "🐕",
+    bg: "bg-tang",
+    rot: "rotate-1",
+  },
+  {
+    nazwa: "Kąpiel + suszenie",
+    opis: "Szampon dobrany do typu sierści, odżywka i suszenie „fluffy” dmuchawą. Pies wychodzi puchaty jak chmura burzowa, tylko milszy.",
+    cena: "od 60 zł",
+    ikona: "🫧",
+    bg: "bg-white",
+    rot: "-rotate-1",
+  },
+  {
+    nazwa: "Rozczesywanie kołtunów",
+    opis: "Cierpliwie, bez szarpania i bez golenia „na zapas”. Ratujemy sierść tam, gdzie da się ją uratować — i mówimy szczerze, gdzie się nie da.",
+    cena: "50 zł / 30 min",
+    ikona: "🪮",
+    bg: "bg-bubble",
+    rot: "rotate-2",
+  },
+  {
+    nazwa: "Pazury + uszy",
+    opis: "Skracanie pazurów i czyszczenie uszu — szybko, bezpiecznie, ze smaczkiem na koniec. Można wpaść „z marszu” między spacerami.",
+    cena: "30 zł",
+    ikona: "🐾",
+    bg: "bg-white",
+    rot: "-rotate-2",
+  },
+  {
+    nazwa: "SPA dla psa",
+    opis: "Maska nawilżająca, olejki, masaż i perfumy bez alkoholu. Tak, Twój pies będzie pachniał lepiej niż niejeden człowiek w tramwaju.",
+    cena: "od 90 zł",
+    ikona: "🧖",
+    bg: "bg-turq",
+    rot: "rotate-1",
+  },
+];
+
+const cennik = [
+  {
+    tag: "MAŁY",
+    waga: "do 10 kg",
+    przyklady: "york · maltańczyk · shih tzu",
+    czas: "ok. 1,5 h",
+    bg: "bg-white",
+    rot: "-rotate-1",
+    sh: "#1FB9A8",
+    ceny: { komplet: "140 zł", kapiel: "60 zł", express: "90 zł" },
+  },
+  {
+    tag: "ŚREDNI",
+    waga: "10–25 kg",
+    przyklady: "cocker · sznaucer · pudel",
+    czas: "ok. 2 h",
+    bg: "bg-turq",
+    rot: "rotate-1",
+    sh: "#FF7A29",
+    ceny: { komplet: "180 zł", kapiel: "90 zł", express: "120 zł" },
+  },
+  {
+    tag: "DUŻY",
+    waga: "25 kg+",
+    przyklady: "golden · doodle · owczarek",
+    czas: "ok. 3 h",
+    bg: "bg-tang",
+    rot: "-rotate-1",
+    sh: "#FF4D8D",
+    ceny: { komplet: "240 zł", kapiel: "130 zł", express: "160 zł" },
+  },
+];
+
+const kroki = [
+  {
+    nr: "01",
+    tytul: "Konsultacja",
+    opis: "Oglądamy sierść, gadamy o wzorcu rasy (albo o Twojej wizji), pies obwąchuje salon. Zero pośpiechu na start.",
+    bg: "bg-white",
+  },
+  {
+    nr: "02",
+    tytul: "Kąpiel",
+    opis: "Szampon dobrany do sierści, odżywka, potem suszenie dmuchawą. Największe emocje całej wizyty — zwykle pozytywne.",
+    bg: "bg-turq",
+  },
+  {
+    nr: "03",
+    tytul: "Strzyżenie",
+    opis: "Nożyczki, maszynka, trymer — co trzeba. Równo, wg planu z konsultacji. Przerwy na smaczki wliczone w cenę.",
+    bg: "bg-tang",
+  },
+  {
+    nr: "04",
+    tytul: "Sesja foto",
+    opis: "Na koniec zdjęcie do naszej galerii metamorfoz i naklejka HAU! na smycz. Odbierasz psa-gwiazdę.",
+    bg: "bg-bubble",
+  },
+];
+
+const metamorfozy = [
+  {
+    imie: "FAFIK",
+    rasa: "sznaucer miniaturowy",
+    zabieg: "trymowanie + broda wg wzorca",
+    przed: "https://images.unsplash.com/photo-1518717758536-85ae29035b6d?auto=format&fit=crop&w=800&q=80",
+    po: "https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&fit=crop&w=800&q=80",
+    rot: "-rotate-1",
+  },
+  {
+    imie: "KLUSKA",
+    rasa: "shih tzu",
+    zabieg: "rozczesanie kołtunów + strzyżenie",
+    przed: "https://images.unsplash.com/photo-1537151625747-768eb6cf92b2?auto=format&fit=crop&w=800&q=80",
+    po: "https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?auto=format&fit=crop&w=800&q=80",
+    rot: "rotate-1",
+  },
+  {
+    imie: "BORYS",
+    rasa: "goldendoodle",
+    zabieg: "kąpiel + fluffy dry + modelowanie",
+    przed: "https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=800&q=80",
+    po: "https://images.unsplash.com/photo-1530281700549-e82e7bf110d6?auto=format&fit=crop&w=800&q=80",
+    rot: "-rotate-1",
+  },
+];
+
+const opinie = [
+  {
+    pies: "FAFIK",
+    tekst: "HAU! Broda równa jak od linijki, nikt nie ciągnął za kołtuny, a smaczki były pierwszej klasy. Wracam za 6 tygodni, już się umówiłem szczekaniem.",
+    czlowiek: "przyprowadziła Magda z Koszutki",
+    rot: "-rotate-1",
+  },
+  {
+    pies: "KLUSKA",
+    tekst: "Podobno nie lubię kąpieli. No to nie znali kąpieli z olejkami i masażem. 5/5 łapek, odjąłbym łapkę tylko za suszarkę — ale była smaczna przerwa.",
+    czlowiek: "przyprowadził Tomek z Ligoty",
+    rot: "rotate-1",
+  },
+  {
+    pies: "BORYS",
+    tekst: "Ważę o trzy kołtuny mniej. Pani Ola rozczesała WSZYSTKO bez golenia. Jestem teraz chmurą na czterech łapach i blokuję cały chodnik.",
+    czlowiek: "przyprowadziła Ania z Bogucic",
+    rot: "-rotate-2",
+  },
+  {
+    pies: "PATI",
+    tekst: "Kokardka? Poproszę dwie. Na koniec była sesja foto — od czwartku jestem gwiazdą klatki schodowej i połowy Mariackiej.",
+    czlowiek: "przyprowadziła pani Krysia z centrum",
+    rot: "rotate-2",
+  },
+];
+
+const zasady = [
+  {
+    tytul: "SZCZEPIENIA",
+    tekst: "Przychodzisz z aktualną książeczką szczepień — wścieklizna obowiązkowo. Bez tego niestety nie zaczynamy, dla bezpieczeństwa wszystkich ogonów.",
+    tape: "bg-turq",
+    rot: "-rotate-1",
+  },
+  {
+    tytul: "PSY REAKTYWNE",
+    tekst: "Przyjmujemy po wcześniejszym uzgodnieniu telefonicznym — w osobnych terminach, gdy salon jest pusty. Pracujemy w kagańcu fizjologicznym, bez stresu i bez publiczności.",
+    tape: "bg-tang",
+    rot: "rotate-1",
+  },
+  {
+    tytul: "SPÓŹNIENIA",
+    tekst: "Powyżej 15 minut termin przekładamy — grafik kąpieli i suszarek jest bezlitosny. Daj znać wcześniej, znajdziemy nowe okienko. Psa odbieramy punktualnie: czeka wystrzyżony i trochę z tego dumny.",
+    tape: "bg-bubble",
+    rot: "-rotate-1",
+  },
+];
+
+const godziny = [
+  { dzien: "PONIEDZIAŁEK", godz: "zamknięte" },
+  { dzien: "WT — PT", godz: "9:00 — 18:00" },
+  { dzien: "SOBOTA", godz: "9:00 — 14:00" },
+  { dzien: "NIEDZIELA", godz: "zamknięte" },
+];
+
+const marquee = "STRZYŻEMY ✂ KĄPIEMY ✂ CZESZEMY ✂ TRYMUJEMY ✂ HAU! ✂ ";
+
+const pawSvg = `<svg viewBox="0 0 48 48" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><ellipse cx="24" cy="30" rx="10" ry="8"/><ellipse cx="12" cy="18" rx="4.5" ry="5.5" transform="rotate(-18 12 18)"/><ellipse cx="20" cy="13" rx="4.5" ry="5.5"/><ellipse cx="28" cy="13" rx="4.5" ry="5.5"/><ellipse cx="36" cy="18" rx="4.5" ry="5.5" transform="rotate(18 36 18)"/></svg>`;
+
+const boneSvg = `<svg viewBox="0 0 120 48" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="16" cy="14" r="11"/><circle cx="16" cy="34" r="11"/><circle cx="104" cy="14" r="11"/><circle cx="104" cy="34" r="11"/><rect x="14" y="14" width="92" height="20"/></svg>`;
+---
+<Layout>
+  <!-- ══ NAV ══ -->
+  <header id="nav" class="fixed left-0 right-0 z-50 bg-cream border-b-4 border-ink">
+    <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-2.5">
+      <a href="#top" class="sticker bg-tang px-3 py-1.5 text-lg sm:text-xl -rotate-2 text-ink no-underline shrink-0">
+        KUDŁACZ <span class="font-mono text-[0.6rem] tracking-widest align-middle">▸ GROOMING</span>
+      </a>
+      <nav class="hidden lg:flex items-center gap-1.5" aria-label="Nawigacja główna">
+        {nav.map((n) => (
+          <a href={n.href} class="font-mono text-xs uppercase tracking-wider border-2 border-transparent px-2.5 py-1.5 hover:border-ink hover:bg-white hover:shadow-[3px_3px_0_#121212] transition-all">
+            {n.label}
+          </a>
+        ))}
+        <a href="#kontakt" class="brut brut-hover bg-turq px-3 py-1.5 font-display text-sm ml-2">ZAPISZ PSA</a>
+      </nav>
+      <button id="burger" class="lg:hidden brut brut-hover bg-white px-3 py-1.5 font-mono text-xs uppercase" aria-label="Otwórz menu" aria-controls="mobile-menu">
+        MENU 🐾
+      </button>
+    </div>
+    <!-- menu mobilne -->
+    <div id="mobile-menu" class="hidden lg:hidden border-t-4 border-ink bg-cream paw-bg">
+      <nav class="flex flex-col gap-2 px-4 py-4" aria-label="Nawigacja mobilna">
+        {nav.map((n, i) => (
+          <a href={n.href} class={`brut brut-hover bg-white px-4 py-2.5 font-display text-lg ${i % 2 ? "rotate-1" : "-rotate-1"}`}>
+            {n.label}
+          </a>
+        ))}
+        <a href="#kontakt" class="brut brut-hover bg-tang px-4 py-2.5 font-display text-lg text-center">ZAPISZ PSA ☎</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ══ HERO ══ -->
+    <section class="relative overflow-hidden paw-bg pt-32 pb-16 sm:pt-36 lg:pb-0">
+      <!-- kość w tle -->
+      <div class="absolute z-0 -right-10 top-24 w-52 text-tang opacity-30 rotate-12" set:html={boneSvg} />
+      <div class="absolute z-0 left-6 bottom-10 w-16 text-turq opacity-40 -rotate-12" set:html={pawSvg} />
+
+      <div class="relative z-10 mx-auto max-w-6xl px-4 grid lg:grid-cols-12 gap-10 items-end">
+        <div class="lg:col-span-7 pb-4 lg:pb-20">
+          <p class="font-mono text-xs sm:text-sm uppercase tracking-[0.25em] mb-4">
+            salon groomerski · Katowice, ul. Mariacka 18
+          </p>
+
+          <h1 class="relative font-display leading-[0.86] text-ink" style="font-size:clamp(4.2rem, 13vw, 11rem);">
+            <span class="block">KUD-</span>
+            <span class="block text-turq" style="-webkit-text-stroke:3px #121212; text-shadow:6px 6px 0 #121212;">ŁACZ</span>
+            <!-- naklejki nachodzące na tytuł -->
+            <span class="sticker wiggle absolute -top-6 right-0 sm:right-10 bg-bubble text-white px-3 py-2 text-base sm:text-xl" style="--r:-8deg; transform:rotate(-8deg);">HAU!</span>
+            <span class="sticker absolute bottom-1 -right-2 sm:right-4 bg-tang px-3 py-2 text-sm sm:text-lg rotate-6">Pierwsza wizyta <span class="text-white">−20%</span></span>
+          </h1>
+
+          <p class="mt-8 max-w-md text-base sm:text-lg font-medium">
+            Strzyżemy, kąpiemy i rozczesujemy psy każdej rasy — <strong>od yorka po bernardyna</strong>.
+            Dyplomowana groomerka, zero szarpania, dużo smaczków. Kołtuny wchodzą, chmury wychodzą.
+          </p>
+
+          <div class="mt-8 flex flex-wrap gap-4">
+            <a href="#kontakt" class="brut-lg brut-hover bg-turq px-6 py-3.5 font-display text-lg sm:text-xl">ZAPISZ PSA →</a>
+            <a href="#cennik" class="brut brut-hover bg-white px-6 py-3.5 font-mono text-sm uppercase tracking-wider self-center">zobacz cennik</a>
+          </div>
+        </div>
+
+        <!-- zdjęcie w brutalnej ramce -->
+        <div class="lg:col-span-5 relative lg:-mb-6 reveal">
+          <figure class="brut-lg bg-white rotate-2 p-3 pb-10 relative">
+            <div class="aspect-[4/5] overflow-hidden bg-turq/20">
+              <img
+                src="https://images.unsplash.com/photo-1601758228041-f3b2795255f1?auto=format&fit=crop&w=900&q=80"
+                alt="Uśmiechnięty pies przybija piątkę groomerce"
+                class="h-full w-full object-cover" loading="eager" width="720" height="900" />
+            </div>
+            <figcaption class="absolute bottom-2 left-3 font-mono text-[0.65rem] uppercase tracking-widest">fot. Borys, klient od 2023</figcaption>
+            <span class="sticker absolute -top-4 -left-4 bg-white px-2.5 py-1 font-mono text-[0.65rem] -rotate-6" style="font-family:var(--font-mono);">★ 4,9 / 5 · 312 opinii</span>
+          </figure>
+          <div class="absolute -bottom-4 -left-8 w-14 text-ink rotate-[24deg]" set:html={pawSvg} />
+          <div class="absolute -bottom-10 left-6 w-14 text-ink rotate-[38deg] opacity-70 hidden sm:block" set:html={pawSvg} />
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ MARQUEE ══ -->
+    <div class="relative z-20 border-y-4 border-ink bg-turq -rotate-1 scale-x-105 -mx-2 my-2 overflow-hidden select-none" aria-hidden="true">
+      <div class="marquee-track py-2.5 font-display text-xl sm:text-2xl text-cream" style="text-shadow:2px 2px 0 #121212;">
+        <span class="pr-4">{marquee.repeat(3)}</span>
+        <span class="pr-4">{marquee.repeat(3)}</span>
+      </div>
+    </div>
+
+    <!-- ══ USŁUGI ══ -->
+    <section id="uslugi" class="scroll-mt-28 py-20 sm:py-28">
+      <div class="mx-auto max-w-6xl px-4">
+        <div class="flex flex-wrap items-end gap-4 mb-12">
+          <span class="sticker bg-bubble text-white px-3 py-1.5 font-mono text-xs -rotate-3" style="font-family:var(--font-mono);">01 / OFERTA</span>
+          <h2 class="font-display leading-none" style="font-size:clamp(2.4rem, 6vw, 4.5rem);">CO ROBIMY<br class="sm:hidden" /> Z SIERŚCIĄ</h2>
+          <p class="font-mono text-xs uppercase tracking-wider max-w-[16rem] mb-1.5">wszystko poniżej + kawa dla opiekuna gratis</p>
+        </div>
+
+        <div class="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+          {uslugi.map((u, i) => (
+            <article class={`brut brut-hover ${u.bg} ${u.rot} p-5 reveal ${i % 3 === 1 ? "lg:translate-y-8" : ""}`} data-delay={String(i % 3)}>
+              <div class="flex items-start justify-between gap-2">
+                <span class="text-4xl" aria-hidden="true">{u.ikona}</span>
+                <span class="border-2 border-ink bg-cream px-2 py-1 font-mono text-xs whitespace-nowrap">{u.cena}</span>
+              </div>
+              <h3 class="mt-4 font-display text-xl sm:text-2xl leading-tight">{u.nazwa}</h3>
+              <p class="mt-3 text-sm leading-relaxed">{u.opis}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ CENNIK — METRYCZKA ══ -->
+    <section id="cennik" class="scroll-mt-28 bg-ink text-cream py-20 sm:py-28 relative overflow-hidden">
+      <div class="absolute right-8 top-8 w-24 text-turq opacity-60 rotate-12" set:html={pawSvg} />
+      <div class="mx-auto max-w-6xl px-4">
+        <div class="flex flex-wrap items-end gap-4 mb-4">
+          <span class="sticker bg-turq px-3 py-1.5 font-mono text-xs text-ink rotate-2" style="font-family:var(--font-mono);">02 / CENNIK</span>
+          <h2 class="font-display leading-none text-cream" style="font-size:clamp(2.4rem, 6vw, 4.5rem);">METRYCZKA PSA</h2>
+        </div>
+        <p class="font-mono text-xs uppercase tracking-wider mb-12 text-cream/70">ceny orientacyjne — ostateczna zależy od stanu sierści i zachowania modela</p>
+
+        <div class="grid gap-8 md:grid-cols-3">
+          {cennik.map((c, i) => (
+            <div class={`brut-lg ${c.bg} ${c.rot} text-ink p-5 font-mono text-sm reveal ${i === 1 ? "md:-translate-y-6" : ""}`} data-delay={String(i)} style={`box-shadow:8px 8px 0 ${c.sh}; font-family:var(--font-mono);`}>
+              <div class="flex items-center justify-between border-b-[3px] border-ink pb-3">
+                <span class="font-display text-2xl" style="font-family:var(--font-display);">{c.tag}</span>
+                <span class="border-2 border-ink px-2 py-0.5 text-xs bg-cream">{c.waga}</span>
+              </div>
+              <dl class="mt-4 space-y-3">
+                <div class="flex justify-between gap-2">
+                  <dt>strzyżenie kompleksowe*</dt>
+                  <dd class="font-bold whitespace-nowrap">{c.ceny.komplet}</dd>
+                </div>
+                <div class="flex justify-between gap-2">
+                  <dt>kąpiel + suszenie</dt>
+                  <dd class="font-bold whitespace-nowrap">{c.ceny.kapiel}</dd>
+                </div>
+                <div class="flex justify-between gap-2">
+                  <dt>express (odświeżenie)</dt>
+                  <dd class="font-bold whitespace-nowrap">{c.ceny.express}</dd>
+                </div>
+              </dl>
+              <div class="mt-4 border-t-[3px] border-dashed border-ink pt-3 text-xs leading-relaxed">
+                <p>np. {c.przyklady}</p>
+                <p class="mt-1">czas wizyty: {c.czas}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <p class="mt-10 font-mono text-xs text-cream/70 max-w-xl">
+          * kompleksowe = kąpiel + suszenie + strzyżenie + pazury + uszy + perfumy.
+          Rozczesywanie mocnych kołtunów rozliczamy osobno: 50 zł / 30 min.
+        </p>
+      </div>
+    </section>
+
+    <!-- ══ JAK WYGLĄDA WIZYTA ══ -->
+    <section id="wizyta" class="scroll-mt-28 py-20 sm:py-28 paw-bg">
+      <div class="mx-auto max-w-6xl px-4">
+        <div class="flex flex-wrap items-end gap-4 mb-14">
+          <span class="sticker bg-tang px-3 py-1.5 font-mono text-xs -rotate-2" style="font-family:var(--font-mono);">03 / PRZEBIEG</span>
+          <h2 class="font-display leading-none" style="font-size:clamp(2.4rem, 6vw, 4.5rem);">JAK WYGLĄDA WIZYTA</h2>
+        </div>
+
+        <ol class="grid gap-10 sm:grid-cols-2 lg:grid-cols-4 list-none">
+          {kroki.map((k, i) => (
+            <li class={`relative reveal ${i % 2 ? "lg:translate-y-10" : ""}`} data-delay={String(i % 4)}>
+              <span class="font-display text-ink/10 absolute -top-9 -left-1 select-none" style="font-size:5.5rem; -webkit-text-stroke:2px #121212;">{k.nr}</span>
+              <div class={`brut brut-hover ${k.bg} p-5 relative ${i % 2 ? "rotate-1" : "-rotate-1"}`}>
+                <h3 class="font-display text-2xl">{k.tytul}</h3>
+                <p class="mt-3 text-sm leading-relaxed">{k.opis}</p>
+                <span class="absolute -bottom-3 -right-3 w-9 text-ink rotate-12" set:html={pawSvg} />
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <!-- ══ METAMORFOZY ══ -->
+    <section id="metamorfozy" class="scroll-mt-28 py-20 sm:py-28 bg-turq border-y-4 border-ink relative overflow-hidden">
+      <div class="absolute -left-8 bottom-6 w-40 text-cream opacity-40 -rotate-12" set:html={boneSvg} />
+      <div class="mx-auto max-w-6xl px-4">
+        <div class="flex flex-wrap items-end gap-4 mb-14">
+          <span class="sticker bg-white px-3 py-1.5 font-mono text-xs rotate-2" style="font-family:var(--font-mono);">04 / GALERIA</span>
+          <h2 class="font-display leading-none text-cream" style="font-size:clamp(2.4rem, 6vw, 4.5rem); text-shadow:4px 4px 0 #121212;">METAMORFOZY</h2>
+          <p class="font-mono text-xs uppercase tracking-wider mb-1.5">przed → po. ten sam pies, słowo honoru</p>
+        </div>
+
+        <div class="grid gap-12 lg:grid-cols-3">
+          {metamorfozy.map((m, i) => (
+            <figure class={`brut-lg bg-cream p-3 ${m.rot} reveal`} data-delay={String(i)}>
+              <div class="grid grid-cols-2 gap-2 relative">
+                <div class="relative bg-ink/10">
+                  <img src={m.przed} alt={`${m.imie} przed wizytą`} class="aspect-[3/4] w-full object-cover grayscale contrast-125" loading="lazy" width="400" height="533" />
+                  <span class="absolute top-2 left-2 border-2 border-ink bg-white px-1.5 py-0.5 font-mono text-[0.6rem] uppercase">przed</span>
+                </div>
+                <div class="relative bg-ink/10">
+                  <img src={m.po} alt={`${m.imie} po wizycie w salonie`} class="aspect-[3/4] w-full object-cover" loading="lazy" width="400" height="533" />
+                  <span class="absolute top-2 right-2 border-2 border-ink bg-tang px-1.5 py-0.5 font-mono text-[0.6rem] uppercase">po!</span>
+                </div>
+                <span class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 sticker bg-bubble text-white px-2 py-1 text-sm rotate-[-8deg]">→</span>
+              </div>
+              <figcaption class="pt-3 pb-1 px-1 flex items-baseline justify-between gap-2">
+                <span class="font-display text-xl">{m.imie}</span>
+                <span class="font-mono text-[0.65rem] uppercase text-right leading-tight">{m.rasa}<br />{m.zabieg}</span>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ MARQUEE 2 ══ -->
+    <div class="relative z-20 border-b-4 border-ink bg-tang rotate-1 scale-x-105 -mx-2 -mt-1 overflow-hidden select-none" aria-hidden="true">
+      <div class="marquee-track py-2.5 font-display text-xl sm:text-2xl text-ink">
+        <span class="pr-4">{"KOŁTUN? ✂ NIE ZNAMY GOŚCIA ✂ ".repeat(4)}</span>
+        <span class="pr-4">{"KOŁTUN? ✂ NIE ZNAMY GOŚCIA ✂ ".repeat(4)}</span>
+      </div>
+    </div>
+
+    <!-- ══ OPINIE — MÓWIĄ PSY ══ -->
+    <section id="opinie" class="scroll-mt-28 py-20 sm:py-28">
+      <div class="mx-auto max-w-6xl px-4">
+        <div class="flex flex-wrap items-end gap-4 mb-16">
+          <span class="sticker bg-turq px-3 py-1.5 font-mono text-xs -rotate-2" style="font-family:var(--font-mono);">05 / OPINIE</span>
+          <h2 class="font-display leading-none" style="font-size:clamp(2.4rem, 6vw, 4.5rem);">MÓWIĄ PSY</h2>
+          <p class="font-mono text-xs uppercase tracking-wider mb-1.5">tłumaczenie z psiego: redakcja</p>
+        </div>
+
+        <div class="grid gap-x-8 gap-y-16 sm:grid-cols-2">
+          {opinie.map((o, i) => (
+            <div class={`${o.rot} reveal ${i % 2 ? "sm:translate-y-8" : ""}`} data-delay={String(i % 2)}>
+              <blockquote class="bubble p-6">
+                <p class="text-sm sm:text-base leading-relaxed">„{o.tekst}”</p>
+              </blockquote>
+              <div class="mt-8 ml-16 flex items-center gap-3">
+                <span class="w-8 text-ink -rotate-12 inline-block" set:html={pawSvg} />
+                <div>
+                  <p class="font-display text-lg leading-none">{o.pies}</p>
+                  <p class="font-mono text-[0.65rem] uppercase tracking-wider mt-1">{o.czlowiek}</p>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ ZASADY ══ -->
+    <section id="zasady" class="scroll-mt-28 py-20 sm:py-24 bg-bubble border-y-4 border-ink relative overflow-hidden">
+      <div class="mx-auto max-w-6xl px-4">
+        <div class="flex flex-wrap items-end gap-4 mb-12">
+          <span class="sticker bg-white px-3 py-1.5 font-mono text-xs rotate-2" style="font-family:var(--font-mono);">06 / REGULAMIN</span>
+          <h2 class="font-display leading-none text-white" style="font-size:clamp(2.4rem, 6vw, 4.5rem); text-shadow:4px 4px 0 #121212;">ZASADY SALONU</h2>
+        </div>
+
+        <div class="grid gap-8 md:grid-cols-3">
+          {zasady.map((z, i) => (
+            <div class={`relative brut bg-cream p-5 pt-8 ${z.rot} reveal`} data-delay={String(i)}>
+              <span class={`absolute -top-3 left-1/2 -translate-x-1/2 rotate-3 border-2 border-ink ${z.tape} px-4 py-0.5 font-mono text-[0.6rem] uppercase tracking-widest`}>taśma nr {i + 1}</span>
+              <h3 class="font-display text-xl">{z.tytul}</h3>
+              <p class="mt-3 text-sm leading-relaxed">{z.tekst}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ KONTAKT ══ -->
+    <section id="kontakt" class="scroll-mt-28 py-20 sm:py-28 paw-bg">
+      <div class="mx-auto max-w-6xl px-4">
+        <div class="flex flex-wrap items-end gap-4 mb-14">
+          <span class="sticker bg-tang px-3 py-1.5 font-mono text-xs -rotate-3" style="font-family:var(--font-mono);">07 / KONTAKT</span>
+          <h2 class="font-display leading-none" style="font-size:clamp(2.4rem, 6vw, 4.5rem);">ZAPISZ PSA</h2>
+        </div>
+
+        <div class="grid gap-10 lg:grid-cols-12 items-start">
+          <!-- dane -->
+          <div class="lg:col-span-5 space-y-6 reveal">
+            <div class="brut bg-white p-6 -rotate-1">
+              <h3 class="font-display text-2xl">KUDŁACZ — salon groomerski</h3>
+              <address class="not-italic mt-4 font-mono text-sm leading-loose">
+                ul. Mariacka 18<br />
+                40-014 Katowice<br />
+                <a href="tel:+48327284106" class="underline decoration-tang decoration-[3px] underline-offset-4 font-bold">tel. 32 728 41 06</a><br />
+                <a href="mailto:hau@kudlacz-grooming.pl" class="underline decoration-turq decoration-[3px] underline-offset-4">hau@kudlacz-grooming.pl</a>
+              </address>
+              <p class="mt-4 text-sm leading-relaxed">
+                Salon prowadzi <strong>Ola Wrona</strong> — dyplomowana groomerka
+                (Polska Akademia Groomerska, 2019). Zapisy telefonicznie albo online — jak wolisz.
+              </p>
+              <div class="mt-5 flex flex-wrap gap-3">
+                <a href="tel:+48327284106" class="brut brut-hover bg-turq px-4 py-2.5 font-display">☎ ZADZWOŃ</a>
+                <a href="#" class="brut brut-hover bg-tang px-4 py-2.5 font-display">ZAPISY ONLINE</a>
+              </div>
+            </div>
+
+            <div class="brut bg-ink text-cream p-6 rotate-1 font-mono text-sm" style="font-family:var(--font-mono);">
+              <p class="text-xs uppercase tracking-[0.25em] mb-4 text-turq">// godziny merdania</p>
+              <dl class="space-y-2.5">
+                {godziny.map((g) => (
+                  <div class="flex justify-between gap-4 border-b border-dashed border-cream/30 pb-2">
+                    <dt>{g.dzien}</dt>
+                    <dd class={g.godz === "zamknięte" ? "text-cream/50" : "text-tang font-bold"}>{g.godz}</dd>
+                  </div>
+                ))}
+              </dl>
+              <p class="mt-4 text-[0.7rem] text-cream/60">ostatni pies wchodzi 90 min przed zamknięciem</p>
+            </div>
+          </div>
+
+          <!-- mapa -->
+          <div class="lg:col-span-7 reveal" data-delay="1">
+            <div class="brut-lg bg-white p-3 rotate-1 relative">
+              <iframe
+                src="https://www.google.com/maps?q=Mariacka+18,+Katowice&output=embed"
+                class="h-[420px] w-full border-0 grayscale-[35%] contrast-105"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                title="Mapa dojazdu — KUDŁACZ, ul. Mariacka 18, Katowice"></iframe>
+              <span class="sticker bg-bubble text-white px-3 py-1.5 text-sm absolute -top-4 -right-3 rotate-6">TU MIESZKAJĄ NOŻYCZKI</span>
+              <p class="pt-3 pb-1 px-1 font-mono text-[0.65rem] uppercase tracking-wider">2 min pieszo od Rynku · psi parking (miski) przed wejściem</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ══ STOPKA ══ -->
+  <footer class="bg-ink text-cream border-t-4 border-ink relative overflow-hidden">
+    <div class="mx-auto max-w-6xl px-4 pt-14 pb-8">
+      <p class="font-display select-none leading-none text-transparent" style="font-size:clamp(3.5rem, 12vw, 9rem); -webkit-text-stroke:2px #1FB9A8;">KUDŁACZ</p>
+      <div class="mt-8 flex flex-wrap items-end justify-between gap-6 border-t-2 border-cream/20 pt-6">
+        <div class="font-mono text-xs leading-loose text-cream/70">
+          ul. Mariacka 18, 40-014 Katowice · tel. 32 728 41 06<br />
+          © 2026 KUDŁACZ — salon groomerski. Wszystkie łapy zastrzeżone.
+        </div>
+        <div class="flex gap-2" aria-hidden="true">
+          <span class="w-7 text-turq rotate-12" set:html={pawSvg} />
+          <span class="w-7 text-tang -rotate-6" set:html={pawSvg} />
+          <span class="w-7 text-bubble rotate-6" set:html={pawSvg} />
+        </div>
+      </div>
+      <p class="mt-6 font-mono text-[0.7rem] text-cream/60">
+        Przykładowa strona zrobiona przez
+        <a href="https://100strona.pl" target="_blank" rel="noopener" class="text-turq underline decoration-2 underline-offset-4 hover:text-tang">3P sp. z o.o.</a>
+      </p>
+    </div>
+  </footer>
+
+  <style>
+    /* tło nawigacji po scrollu (pułapka nr 2 ze SPEC) */
+    #nav { transition: box-shadow .2s ease, background .2s ease; }
+    #nav.scrolled {
+      background: color-mix(in srgb, var(--color-cream) 92%, transparent);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 6px 0 var(--color-ink);
+    }
+  </style>
+</Layout>

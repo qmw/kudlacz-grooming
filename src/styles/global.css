@@ -1,0 +1,129 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Titan One", system-ui, sans-serif;
+  --font-body: "Sora", system-ui, sans-serif;
+  --font-mono: "Fragment Mono", ui-monospace, monospace;
+
+  --color-cream: #FFF6E8;
+  --color-turq: #1FB9A8;
+  --color-tang: #FF7A29;
+  --color-ink: #121212;
+  --color-bubble: #FF4D8D;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-body);
+  background: var(--color-cream);
+  color: var(--color-ink);
+}
+
+::selection { background: var(--color-tang); color: var(--color-ink); }
+
+/* ── PASEK DEMO (obowiązkowy) ─────────────────────────────── */
+#promo-bar{position:fixed;top:0;left:0;right:0;z-index:60;height:2.25rem;display:flex;align-items:center;justify-content:center;gap:.4rem;background:#0d0d10;color:#f3f3f1;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;padding:0 1rem;text-align:center}
+#promo-bar strong{font-weight:700}
+#promo-bar:hover{background:#16161a}
+#nav{top:2.25rem}   /* nawigacja zsunięta pod pasek */
+
+/* ── NEO-BRUT klocki ──────────────────────────────────────── */
+.brut {
+  border: 3px solid var(--color-ink);
+  box-shadow: 6px 6px 0 var(--color-ink);
+}
+.brut-lg {
+  border: 4px solid var(--color-ink);
+  box-shadow: 8px 8px 0 var(--color-ink);
+}
+.brut-hover {
+  transition: transform .18s cubic-bezier(.34,1.56,.64,1), box-shadow .18s cubic-bezier(.34,1.56,.64,1);
+}
+.brut-hover:hover {
+  transform: translate(4px, 4px);
+  box-shadow: 2px 2px 0 var(--color-ink);
+}
+.brut-hover:active {
+  transform: translate(6px, 6px);
+  box-shadow: 0 0 0 var(--color-ink);
+}
+
+/* naklejki — obrócone, twarde */
+.sticker {
+  display: inline-block;
+  border: 3px solid var(--color-ink);
+  box-shadow: 4px 4px 0 var(--color-ink);
+  font-family: var(--font-display);
+  letter-spacing: .03em;
+  line-height: 1.1;
+}
+
+/* komiksowy dymek („mówią psy") */
+.bubble {
+  position: relative;
+  border: 3px solid var(--color-ink);
+  box-shadow: 6px 6px 0 var(--color-ink);
+  border-radius: 1.5rem; /* jedyne obłości: dymki i psie kształty */
+  background: #fff;
+}
+.bubble::after {
+  content: "";
+  position: absolute;
+  bottom: -19px;
+  left: 2.2rem;
+  width: 26px;
+  height: 26px;
+  background: #fff;
+  border-right: 3px solid var(--color-ink);
+  border-bottom: 3px solid var(--color-ink);
+  transform: skewX(35deg) rotate(45deg);
+}
+
+/* ── ślady łap: pattern tła ───────────────────────────────── */
+.paw-bg {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='%23121212' fill-opacity='0.07'%3E%3Cg transform='translate(24,24) rotate(-20)'%3E%3Cellipse cx='0' cy='6' rx='9' ry='7'/%3E%3Cellipse cx='-9' cy='-6' rx='3.6' ry='4.6'/%3E%3Cellipse cx='-3' cy='-10' rx='3.6' ry='4.6'/%3E%3Cellipse cx='4' cy='-10' rx='3.6' ry='4.6'/%3E%3Cellipse cx='10' cy='-6' rx='3.6' ry='4.6'/%3E%3C/g%3E%3Cg transform='translate(88,84) rotate(15)'%3E%3Cellipse cx='0' cy='6' rx='9' ry='7'/%3E%3Cellipse cx='-9' cy='-6' rx='3.6' ry='4.6'/%3E%3Cellipse cx='-3' cy='-10' rx='3.6' ry='4.6'/%3E%3Cellipse cx='4' cy='-10' rx='3.6' ry='4.6'/%3E%3Cellipse cx='10' cy='-6' rx='3.6' ry='4.6'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* ── marquee ──────────────────────────────────────────────── */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+.marquee-track {
+  display: inline-flex;
+  white-space: nowrap;
+  animation: marquee 22s linear infinite;
+}
+.marquee-track:hover { animation-play-state: paused; }
+
+/* merdanie naklejek */
+@keyframes wiggle {
+  0%, 100% { transform: rotate(var(--r, -6deg)); }
+  50%      { transform: rotate(calc(var(--r, -6deg) + 5deg)); }
+}
+.wiggle { animation: wiggle 2.6s ease-in-out infinite; }
+
+@keyframes boing {
+  0%   { transform: translateY(0); }
+  30%  { transform: translateY(-10px); }
+  55%  { transform: translateY(0); }
+  70%  { transform: translateY(-4px); }
+  100% { transform: translateY(0); }
+}
+
+/* ── reveal ───────────────────────────────────────────────── */
+.reveal {
+  opacity: 0;
+  transform: translateY(26px) rotate(0.001deg);
+  transition: opacity .55s ease, transform .55s cubic-bezier(.34,1.4,.64,1);
+}
+.reveal.is-visible { opacity: 1; transform: translateY(0); }
+.reveal[data-delay="1"] { transition-delay: .1s; }
+.reveal[data-delay="2"] { transition-delay: .2s; }
+.reveal[data-delay="3"] { transition-delay: .3s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track, .wiggle { animation: none; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  html { scroll-behavior: auto; }
+}
